@@ -1,0 +1,16 @@
+{
+  "name": "@frameflow/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@frameflow/contracts": "workspace:*",
+    "@frameflow/providers": "workspace:*",
+    "bullmq": "^6.7.8",
+    "ioredis": "^6.0.0"
+  }
+}

@@ -41,11 +41,11 @@ export interface NodeIOTable {
 
 export type NodeKind = keyof NodeIOTable;
 
-export type NodeIO<K extends NodeKind = NodeKind> = {
-    kind: K;
-    input: NodeIOTable[K]['input'];
-    output: NodeIOTable[K]['output'];
-};
+//export type NodeIO<K extends NodeKind = NodeKind> = {
+//    kind: K;
+//   input: NodeIOTable[K]['input'];
+//    output: NodeIOTable[K]['output'];
+//};
 
 export interface ScriptConfig {
     readonly kind: 'script';
@@ -88,10 +88,10 @@ export type NodeOutput<K extends NodeKind> = NodeIOTable[K]['output'];
 
 export type NodeHandler<K extends NodeKind> = (input: NodeInput<K>, ctx: ExecutionContext) => Promise<NodeOutput<K>>
 
-export type TypeHandlers = {
+export type TypedHandlers = {
     [K in NodeKind]: NodeHandler<K>;
 }
 
-function assertNever(x: never): never {
+export function assertNever(x: never): never {
   throw new Error(`Unexpected object: ${JSON.stringify(x)}`);
 }

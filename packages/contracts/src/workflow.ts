@@ -19,7 +19,7 @@ export interface Workflow {
     readonly id: string,
     name: string
     version: number
-    nodes: WorkflowEdge[]
-    edges: WorkflowNode[]
+    edges: WorkflowEdge[]
+    nodes: WorkflowNode[]
 }
 

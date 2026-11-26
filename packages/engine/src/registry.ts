@@ -13,3 +13,13 @@ export function registerNode<K extends NodeKind>(kind: K, handler: NodeHandler<K
   // invariant gets stated rather than proved; keep it confined here.
   store[kind] = handler as never;
 }
+
+export function getHandler<K extends NodeKind>(kind: K): NodeHandler<K> {
+  // No cast here: `Partial<TypedHandlers>` is a homomorphic mapped type, and indexing one by a
+  // generic `K` yields `NodeHandler<K> | undefined` - the key-to-value correlation survives, so
+  // this is not the union of all handlers. The throw narrows the rest away, leaving exactly
+  // `NodeHandler<K>`. A cast would assert what the compiler already knows.
+  const handler = store[kind];
+  if (!handler) throw new Error(`Node kind "${kind}" is not registered`);
+  return handler;
+}

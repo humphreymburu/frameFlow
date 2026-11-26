@@ -15,7 +15,12 @@ export const WorkflowSchema = z.object({
 
 export type NodeDef = z.infer<typeof NodeSchema>;
 export type Workflow = z.infer<typeof WorkflowSchema>;
-export type RunJob = { runId: string; workflowId: string; nodeId: string; type: NodeDef["type"] };
+export type RunJob = {
+  runId: string;
+  workflowId: string;
+  nodeId: string;
+  type: NodeDef["type"];
+};
 
 export const QUEUE_NAME = "frameflow-nodes";
 
@@ -39,3 +44,21 @@ export const sampleWorkflow: Workflow = {
     { source: "compose", target: "export" },
   ],
 };
+
+export type {
+  NodeKind,
+  NodeInput,
+  NodeOutput,
+  NodeHandler,
+  TypedHandlers,
+  NodeConfig,
+  ExecutionContext,
+} from "./nodes";
+export { assertNever } from "./nodes";
+export type { RunEvent } from "./events";
+export type {
+  Workflow as GraphWorkflow,
+  WorkflowNode,
+  WorkflowEdge,
+  PortValueType,
+} from "./workflow";

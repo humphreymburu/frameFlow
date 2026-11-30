@@ -8,7 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "tsx --test tests/type/*.test.ts"
+    "test": "tsx --test tests/*.test.ts tests/type/*.test.ts"
   },
   "dependencies": {
     "@frameflow/contracts": "workspace:*"

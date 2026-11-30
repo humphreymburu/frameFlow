@@ -5,6 +5,11 @@ const store: Partial<TypedHandlers> = {};
 export function registerNode<K extends NodeKind>(kind: K, handler: NodeHandler<K>): void {
   if (kind in store) throw new Error(`Node kind "${kind}" is already registered`);
 
+  // `store` is `Partial<TypedHandlers>`, keyed by the whole `NodeKind` union, so writing through
+  // a generic `K` asks for a value assignable to *every* kind's handler at once - an intersection
+  // TypeScript cannot build here, even though the kind/handler pairing is correct. `never` is
+  // assignable to all of them, so the cast silences this one assignment and nothing else;
+  // `getHandler<K>` hands the handler back at its precise type, which is what callers rely on.
   store[kind] = handler as never;
 }
 

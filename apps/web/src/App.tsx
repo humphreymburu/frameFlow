@@ -5,7 +5,7 @@ import { sampleWorkflow } from "@frameflow/contracts";
 import { topoLayers } from "@frameflow/engine";
 
 const API = "http://localhost:3737";
-const layers = topoLayers(sampleWorkflow);
+const layers = topoLayers(sampleWorkflow.nodes, sampleWorkflow.edges);
 const nodes: Node[] = layers.flatMap((layer, x) =>
   layer.map((id, y) => ({ id, position: { x: x * 200, y: y * 100 }, data: { label: sampleWorkflow.nodes.find((n) => n.id === id)!.type } })));
 const edges: Edge[] = sampleWorkflow.edges.map((e) => ({ id: `${e.source}-${e.target}`, ...e }));

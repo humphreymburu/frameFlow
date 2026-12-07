@@ -17,7 +17,7 @@ app.get<{ Params: { id: string } }>("/workflows/:id", async (req, reply) =>
   workflows.get(req.params.id) ?? reply.code(404).send({ error: "not found" }));
 app.put("/workflows", async (req) => {
   const wf = WorkflowSchema.parse(req.body);
-  topoLayers(wf); // validates no cycles
+  topoLayers(wf.nodes, wf.edges); // validates no cycles
   workflows.set(wf.id, wf);
   return wf;
 });
@@ -27,7 +27,7 @@ app.post<{ Params: { id: string } }>("/workflows/:id/run", async (req, reply) =>
   if (!wf) return reply.code(404).send({ error: "not found" });
   const runId = crypto.randomUUID();
   // MVP: enqueue everything in topological order; real scheduler enqueues as dependencies finish.
-  for (const layer of topoLayers(wf))
+  for (const layer of topoLayers(wf.nodes, wf.edges))
     for (const nodeId of layer) {
       const node = wf.nodes.find((n) => n.id === nodeId)!;
       await queue.add("node", { runId, workflowId: wf.id, nodeId, type: node.type });

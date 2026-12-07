@@ -1,4 +1,4 @@
-export interface Provider<I, O> { name: string; run(input: I): Promise<O> }
+export interface Provider<I, O> { name: string; run(input: I): Promise<O>; }
 
 export const mockProvider: Provider<{ type: string }, { output: string }> = {
   name: "mock",

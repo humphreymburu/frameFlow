@@ -25,8 +25,10 @@ export interface PortSpec {
 }
 
 export interface NodePorts {
-  readonly inputs: { readonly [handle: string]: PortSpec };
-  readonly outputs: { readonly [handle: string]: PortSpec };
+  readonly inputs: { 
+    readonly [handle: string]: PortSpec };
+  readonly outputs: { 
+    readonly [handle: string]: PortSpec };
 }
 
 /**

@@ -1,25 +1,30 @@
 export interface Scene {
-    index: number,
-    text: string,
-    visualPrompt: string,
-    durationSeconds: number
+    index: number;
+    text: string;
+    visualPrompt: string;
+    durationSeconds: number;
 }
 
 export interface VideoClip {
-    sceneIndex: number, 
-    url: string,
-    durationSeconds: number
+    readonly id: string;
+    sceneIndex: number;
+    url: string;
+    durationSeconds: number;
 }
 
 export interface AudioClip {
-    sceneIndex: number,
-    url: string,
-    durationSeconds: number
+    readonly id: string;
+    sceneIndex: number;
+    url: string;
+    durationSeconds: number;
 }
+
+export type AssetRef = { id: string; uri: string }
+
 
 export interface NodeIOTable {
     script: {
-        input: { topic: string }
+        input: { topic: string };
         output: { scenes: Scene[] };
     };
 
@@ -36,6 +41,11 @@ export interface NodeIOTable {
     compose: {
         input: { clips: VideoClip[]; audio: AudioClip[] };
         output: { url: string; durationSeconds: number };
+    };
+
+    export: {
+        input: { clip: VideoClip };
+        output: { filePath: string };
     };
 }
 
@@ -70,16 +80,22 @@ export interface ComposeConfig {
   resolution: '720p' | '1080p';
 }
 
+export interface ExportConfig {
+    readonly kind: "export";
+}
+
 export type NodeConfig = 
   | ScriptConfig 
   | VideoGenerateConfig 
   | VoiceGenerateConfig 
-  | ComposeConfig;
+  | ComposeConfig
+  | ExportConfig;
 
 
 export interface ExecutionContext {
     runId: string;
     signal: AbortSignal;
+    nodeId: string;
 }
 
 export type NodeInput<K extends NodeKind> = NodeIOTable[K]['input'];

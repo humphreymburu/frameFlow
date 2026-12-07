@@ -1,27 +1,14 @@
-/**
- * Topological layering for a directed acyclic graph.
- *
- * A layer is every node that becomes runnable at the same time: first the nodes with no
- * dependencies, then the nodes whose dependencies were all in earlier layers, and so on.
- * `compile()` uses this both to reject cycles and to hand the worker a schedule where each
- * layer may run in parallel and `layers.flat()` is a valid node order.
- */
-
 /** The minimum a node must expose to be ordered. */
 export interface TopologyNode {
   readonly id: string;
 }
 
-/** A directed edge, written in the shape the ordering does not care about the rest of. */
 export interface TopologyEdge {
   readonly source: string;
   readonly target: string;
 }
 
-/**
- * Thrown when the graph cannot be completely ordered. The nodes left over are exactly the
- * nodes that participate in (or are blocked behind) a cycle, which is what a user needs to see.
- */
+
 export class GraphCycleError extends Error {
   readonly nodeIds: readonly string[];
 
@@ -32,17 +19,6 @@ export class GraphCycleError extends Error {
   }
 }
 
-/**
- * Layered topological sort (Kahn's algorithm).
- *
- * - Declaration order breaks ties, so the same workflow always produces the same layers.
- * - Duplicate node ids are collapsed to their first occurrence; `compile()` reports the
- *   duplicate before it gets here, so this function only needs a deterministic order.
- * - Edges whose endpoints are not in `nodes` are ignored. Shape and endpoint errors belong to
- *   `compile()`; this function only answers "what can run when".
- *
- * @throws {GraphCycleError} when not every node can be ordered.
- */
 export function topoLayers(
   nodes: readonly TopologyNode[],
   edges: readonly TopologyEdge[],
